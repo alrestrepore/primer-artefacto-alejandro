@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Central Hidroeléctrica Ituango</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&family=Barlow+Condensed:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul-prof: #0a1628;
+    --azul-med: #0e3460;
+    --azul-claro: #1565c0;
+    --cyan: #00b4d8;
+    --verde: #52b788;
+    --verde-vivo: #76c442;
+    --gris: #8fa0b0;
+    --blanco: #f0f4f8;
+    --dorado: #f4a261;
+    --rojo-acento: #e63946;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--azul-prof);
+    color: var(--blanco);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #03050e 0%, #0a1628 40%, #0e3460 100%);
+  }
+
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(21,101,192,.35) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(0,180,216,.2) 0%, transparent 50%);
+  }
+
+  .water-lines {
+    position: absolute; inset: 0; overflow: hidden;
+  }
+  .water-lines::before {
+    content: '';
+    position: absolute; bottom: -20px; left: -10%;
+    width: 120%; height: 300px;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 18px,
+      rgba(0,180,216,.06) 18px,
+      rgba(0,180,216,.06) 20px
+    );
+    animation: waveDrift 12s linear infinite;
+  }
+  @keyframes waveDrift { from { transform: translateX(0); } to { transform: translateX(40px); } }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 2rem;
+    animation: fadeUp .9s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(40px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .85rem; letter-spacing: .35em;
+    color: var(--cyan); text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    line-height: .95;
+    background: linear-gradient(130deg, #fff 20%, var(--cyan) 60%, var(--verde-vivo) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    font-weight: 300; color: var(--gris); letter-spacing: .08em;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-badge {
+    display: inline-flex; gap: 2rem;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(0,180,216,.3);
+    border-radius: 50px; padding: .7rem 2rem;
+    backdrop-filter: blur(8px);
+  }
+  .hero-badge span { font-family: 'Barlow Condensed', sans-serif; font-size: .9rem; letter-spacing: .1em; color: var(--cyan); }
+
+  .scroll-cta {
+    margin-top: 3rem;
+    font-size: .8rem; letter-spacing: .2em; color: var(--gris); text-transform: uppercase;
+    display: flex; flex-direction: column; align-items: center; gap: .5rem;
+    animation: bounce 2s ease infinite;
+  }
+  @keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(8px);} }
+  .scroll-cta::after { content:'↓'; font-size: 1.2rem; color: var(--cyan); }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,22,40,.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(0,180,216,.2);
+    padding: .75rem 2rem;
+    display: flex; gap: .5rem; flex-wrap: wrap; align-items: center;
+    justify-content: center;
+  }
+  nav button {
+    background: none; border: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .8rem; letter-spacing: .12em;
+    color: var(--gris); cursor: pointer; text-transform: uppercase;
+    padding: .4rem .9rem; border-radius: 4px;
+    transition: all .25s;
+  }
+  nav button:hover, nav button.active {
+    color: var(--cyan);
+    background: rgba(0,180,216,.12);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    display: none; padding: 5rem 2rem;
+    max-width: 1100px; margin: 0 auto;
+    animation: sectionIn .5s ease both;
+  }
+  section.visible { display: block; }
+  @keyframes sectionIn { from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);} }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .75rem; letter-spacing: .4em;
+    color: var(--cyan); text-transform: uppercase; margin-bottom: .8rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1; margin-bottom: 2.5rem;
+    background: linear-gradient(100deg, #fff 40%, var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── CARDS ── */
+  .card-grid {
+    display: grid; gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  .card {
+    background: linear-gradient(145deg, rgba(14,52,96,.6), rgba(10,22,40,.8));
+    border: 1px solid rgba(0,180,216,.18);
+    border-radius: 12px; padding: 1.8rem;
+    transition: transform .3s, box-shadow .3s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,180,216,.15);
+  }
+  .card-icon {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--azul-claro), var(--cyan));
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1rem;
+  }
+  .card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem; letter-spacing: .06em;
+    color: var(--cyan); margin-bottom: .6rem;
+  }
+  .card p { font-size: .92rem; font-weight: 300; color: var(--gris); line-height: 1.65; }
+
+  /* ── STAT STRIP ── */
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px;
+    background: rgba(0,180,216,.15);
+    border-radius: 12px; overflow: hidden;
+    margin-bottom: 3rem;
+  }
+  .stat {
+    background: rgba(14,52,96,.5); padding: 1.8rem 1.4rem;
+    text-align: center;
+  }
+  .stat-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem; line-height: 1;
+    color: var(--cyan);
+  }
+  .stat-unit { font-size: .85rem; color: var(--verde-vivo); letter-spacing: .1em; }
+  .stat-label { font-size: .78rem; color: var(--gris); margin-top: .35rem; text-transform: uppercase; letter-spacing: .08em; }
+
+  /* ── TABLE ── */
+  .data-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  .data-table th {
+    background: linear-gradient(90deg, var(--azul-claro), var(--azul-med));
+    color: #fff; font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: .1em; font-size: .8rem;
+    padding: .9rem 1rem; text-align: left; text-transform: uppercase;
+  }
+  .data-table td {
+    padding: .8rem 1rem;
+    border-bottom: 1px solid rgba(0,180,216,.1);
+    color: var(--gris);
+  }
+  .data-table tr:hover td { background: rgba(0,180,216,.05); }
+  .data-table td:first-child { color: var(--blanco); font-weight: 600; }
+  .highlight-row td { color: var(--verde-vivo) !important; font-weight: 700 !important; }
+
+  /* ── BAR CHART ── */
+  .bar-chart { display: flex; flex-direction: column; gap: 1rem; }
+  .bar-row { display: flex; align-items: center; gap: 1rem; }
+  .bar-name { min-width: 180px; font-size: .85rem; color: var(--blanco); font-weight: 600; }
+  .bar-track {
+    flex: 1; background: rgba(255,255,255,.07);
+    border-radius: 4px; height: 28px; overflow: hidden; position: relative;
+  }
+  .bar-fill {
+    height: 100%; border-radius: 4px;
+    background: linear-gradient(90deg, var(--azul-claro), var(--cyan));
+    display: flex; align-items: center; justify-content: flex-end;
+    padding-right: .6rem;
+    font-size: .78rem; font-weight: 700; color: #fff;
+    transition: width 1s cubic-bezier(.23,1,.32,1);
+  }
+  .bar-fill.ituango { background: linear-gradient(90deg, var(--verde), var(--verde-vivo)); }
+
+  /* ── IMPACT GRID ── */
+  .impact-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+  .impact-item {
+    background: rgba(14,52,96,.4); border: 1px solid rgba(255,255,255,.08);
+    border-radius: 8px; padding: 1rem 1.2rem;
+    font-size: .88rem; color: var(--gris);
+    display: flex; align-items: flex-start; gap: .7rem;
+    transition: border-color .3s;
+  }
+  .impact-item:hover { border-color: rgba(0,180,216,.35); }
+  .impact-dot {
+    min-width: 8px; height: 8px; border-radius: 50%;
+    background: var(--cyan); margin-top: .35rem;
+  }
+
+  /* ── ACCORDION ── */
+  .accordion { display: flex; flex-direction: column; gap: .6rem; }
+  .acc-item {
+    border: 1px solid rgba(0,180,216,.2);
+    border-radius: 8px; overflow: hidden;
+  }
+  .acc-header {
+    width: 100%; background: rgba(14,52,96,.5);
+    border: none; color: #fff; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 1.4rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; letter-spacing: .08em;
+    text-align: left;
+    transition: background .2s;
+  }
+  .acc-header:hover { background: rgba(21,101,192,.4); }
+  .acc-header.open { background: rgba(0,180,216,.15); color: var(--cyan); }
+  .acc-chevron { transition: transform .3s; font-size: .8rem; }
+  .acc-header.open .acc-chevron { transform: rotate(180deg); }
+  .acc-body {
+    display: none; padding: 1.2rem 1.4rem;
+    background: rgba(10,22,40,.6);
+    font-size: .88rem; color: var(--gris); line-height: 1.7;
+  }
+  .acc-body.open { display: block; }
+
+  /* ── PROGRAM GRID ── */
+  .prog-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .prog-card {
+    background: rgba(14,52,96,.4);
+    border-top: 3px solid;
+    border-radius: 0 0 8px 8px; padding: 1.2rem;
+  }
+  .prog-card:nth-child(1) { border-color: #1565c0; }
+  .prog-card:nth-child(2) { border-color: #00b4d8; }
+  .prog-card:nth-child(3) { border-color: #52b788; }
+  .prog-card:nth-child(4) { border-color: #76c442; }
+  .prog-card:nth-child(5) { border-color: #f4a261; }
+  .prog-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .75rem; letter-spacing: .15em;
+    text-transform: uppercase; margin-bottom: .8rem; color: var(--cyan);
+  }
+  .prog-list { list-style: none; }
+  .prog-list li {
+    font-size: .8rem; color: var(--gris);
+    padding: .25rem 0; border-bottom: 1px solid rgba(255,255,255,.05);
+    display: flex; gap: .5rem; align-items: flex-start;
+  }
+  .prog-list li::before { content: '›'; color: var(--verde-vivo); flex-shrink: 0; }
+
+  /* ── COST TABLE ── */
+  .cost-bar-grid { display: flex; flex-direction: column; gap: .8rem; margin-top: 1.5rem; }
+  .cost-row { display: flex; align-items: center; gap: 1rem; }
+  .cost-label { min-width: 200px; font-size: .85rem; color: var(--blanco); }
+  .cost-track {
+    flex: 1; background: rgba(255,255,255,.07); border-radius: 4px; height: 24px; overflow: hidden;
+  }
+  .cost-fill {
+    height: 100%; border-radius: 4px;
+    background: linear-gradient(90deg, var(--azul-claro), var(--cyan));
+    display: flex; align-items: center; justify-content: flex-end;
+    padding-right: .5rem; font-size: .75rem; font-weight: 700; color: #fff;
+    transition: width 1.2s cubic-bezier(.23,1,.32,1);
+  }
+  .cost-pct { min-width: 40px; text-align: right; font-size: .8rem; color: var(--verde-vivo); font-weight: 700; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 3rem 2rem;
+    border-top: 1px solid rgba(0,180,216,.15);
+    color: var(--gris); font-size: .85rem;
+  }
+  footer strong { color: var(--cyan); }
+  .author {
+    margin-top: 1rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; letter-spacing: .1em;
+    color: var(--blanco);
+  }
+
+  /* ── MUNI TABLE ── */
+  .muni-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;
+  }
+  .muni-card {
+    background: rgba(14,52,96,.4); border: 1px solid rgba(0,180,216,.15);
+    border-radius: 10px; padding: 1.2rem;
+  }
+  .muni-name {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem;
+    color: var(--cyan); margin-bottom: .4rem;
+  }
+  .muni-ha { font-size: .8rem; color: var(--gris); }
+  .muni-ha strong { color: var(--verde-vivo); font-size: 1rem; }
+  .muni-veredas { font-size: .78rem; color: var(--gris); margin-top: .5rem; font-style: italic; }
+
+  /* ── FINANCIERO ── */
+  .fin-total {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem; color: var(--verde-vivo);
+    text-align: center; margin: 1.5rem 0;
+  }
+  .fin-sub { text-align: center; color: var(--gris); font-size: .85rem; margin-bottom: 2rem; }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 600px) {
+    .bar-name { min-width: 120px; font-size: .75rem; }
+    .cost-label { min-width: 140px; font-size: .78rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="water-lines"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Proyecto de Infraestructura · Colombia</div>
+    <h1 class="hero-title">Central<br>Hidroeléctrica<br>Ituango</h1>
+    <p class="hero-sub">El mayor proyecto de generación eléctrica de Colombia</p>
+    <div class="hero-badge">
+      <span>2.400 MW</span>
+      <span>·</span>
+      <span>US$ 2.290 M</span>
+      <span>·</span>
+      <span>Río Cauca</span>
+    </div>
+    <div class="scroll-cta">Explorar presentación</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <button class="active" onclick="showSection('importancia')">Importancia</button>
+  <button onclick="showSection('tecnica')">Ficha Técnica</button>
+  <button onclick="showSection('obras')">Obras</button>
+  <button onclick="showSection('equipos')">Equipos</button>
+  <button onclick="showSection('socioambiental')">Socioambiental</button>
+  <button onclick="showSection('municipios')">Municipios</button>
+  <button onclick="showSection('impactos')">Impactos</button>
+  <button onclick="showSection('financiero')">Financiero</button>
+</nav>
+
+<!-- ═══════════════ SECCIÓN IMPORTANCIA ═══════════════ -->
+<section id="importancia" class="visible">
+  <div class="section-label">¿Por qué es relevante?</div>
+  <h2 class="section-title">Importancia del Proyecto</h2>
+
+  <p style="color:var(--gris);font-size:1rem;margin-bottom:2rem;max-width:700px;line-height:1.7;">
+    La Hidroeléctrica Ituango es <strong style="color:#fff">el proyecto de generación más grande del país</strong> y uno de los proyectos de infraestructura más importantes de Colombia. Compite por financiación con las obras más ambiciosas de la nación.
+  </p>
+
+  <div class="bar-chart" style="margin-bottom:3rem;">
+    <div class="bar-row">
+      <span class="bar-name">Ruta del Sol</span>
+      <div class="bar-track"><div class="bar-fill" style="width:100%">$2.500 M</div></div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-name">Autopistas Montaña</span>
+      <div class="bar-track"><div class="bar-fill" style="width:100%">$2.500 M</div></div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-name" style="color:var(--verde-vivo)">⚡ Hdro. Ituango</span>
+      <div class="bar-track"><div class="bar-fill ituango" style="width:91.6%">$2.290 M</div></div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-name">Refinería Cartagena</span>
+      <div class="bar-track"><div class="bar-fill" style="width:80%">$2.000 M</div></div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-name">Hidro Sogamoso</span>
+      <div class="bar-track"><div class="bar-fill" style="width:68%">$1.700 M</div></div>
+    </div>
+    <div class="bar-row">
+      <span class="bar-name">Quimbo</span>
+      <div class="bar-track"><div class="bar-fill" style="width:26.8%">$670 M</div></div>
+    </div>
+  </div>
+  <p style="font-size:.8rem;color:var(--gris);font-style:italic;">* Valores en millones de USD. Todos estos proyectos compiten por financiación.</p>
+</section>
+
+<!-- ═══════════════ SECCIÓN TÉCNICA ═══════════════ -->
+<section id="tecnica">
+  <div class="section-label">Datos de ingeniería</div>
+  <h2 class="section-title">Características Técnicas</h2>
+
+  <div class="stat-strip">
+    <div class="stat">
+      <div class="stat-value">2.400</div>
+      <div class="stat-unit">MW</div>
+      <div class="stat-label">Capacidad Instalada</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">13.900</div>
+      <div class="stat-unit">GWh/año</div>
+      <div class="stat-label">Energía Media Anual</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">8.563</div>
+      <div class="stat-unit">GWh/año</div>
+      <div class="stat-label">Energía Base ENFICC</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">220</div>
+      <div class="stat-unit">metros</div>
+      <div class="stat-label">Altura de Presa</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">0,67</div>
+      <div class="stat-unit">factor</div>
+      <div class="stat-label">Factor de Planta</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">4.000</div>
+      <div class="stat-unit">empleos</div>
+      <div class="stat-label">Pico de Construcción</div>
+    </div>
+  </div>
+
+  <div style="overflow-x:auto;">
+    <table class="data-table">
+      <thead>
+        <tr><th>Característica</th><th>Valor</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Valor estimado inversión</td><td>USD 2.290 M (dic. 2007)</td></tr>
+        <tr><td>Construcción – 1ª Etapa</td><td>2008 – 2017</td></tr>
+        <tr><td>Construcción – 2ª Etapa</td><td>2018 – 2020</td></tr>
+        <tr><td>Tipo de presa</td><td>ECRD (Enrocado con núcleo de tierra)</td></tr>
+        <tr><td>Volumen de la presa</td><td>16 millones de m³</td></tr>
+        <tr><td>Caudal de diseño</td><td>1.350 m³/s</td></tr>
+        <tr><td>Capacidad instalada total</td><td>2.400 MW (1.200 + 1.200)</td></tr>
+        <tr><td>18% de la capacidad instalada del país</td><td>✔</td></tr>
+        <tr><td>Costo por KW instalado</td><td>950 USD/KW</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════ SECCIÓN OBRAS ═══════════════ -->
+<section id="obras">
+  <div class="section-label">Infraestructura Civil</div>
+  <h2 class="section-title">Obras Principales</h2>
+
+  <div class="accordion">
+    <div class="acc-item">
+      <button class="acc-header" onclick="toggleAcc(this)">
+        🏔 Presa <span class="acc-chevron">▼</span>
+      </button>
+      <div class="acc-body">
+        <strong>Tipo:</strong> Enrocado con núcleo de tierra (ECRD)<br>
+        <strong>Altura:</strong> 220 m<br>
+        <strong>Volumen:</strong> 16 millones de m³<br>
+        <strong>Ancho base:</strong> 750 m<br>
+        <strong>Coronación:</strong> cota 430 m.s.n.m.<br>
+        <strong>Nivel máximo operación:</strong> cota 420 m.s.n.m.<br>
+        <strong>Nivel mínimo operación:</strong> cota 390 m.s.n.m.
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-header" onclick="toggleAcc(this)">
+        💧 Embalse <span class="acc-chevron">▼</span>
+      </button>
+      <div class="acc-body">
+        <strong>Volumen total:</strong> 2.720 millones de m³<br>
+        <strong>Volumen útil:</strong> 976 millones de m³<br>
+        <strong>Área inundada:</strong> 3.800 hectáreas<br>
+        <strong>Longitud:</strong> 70 km<br><br>
+        El embalse afecta principalmente 7 municipios del norte de Antioquia con un total de 3.622 ha.
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-header" onclick="toggleAcc(this)">
+        🌊 Vertedero <span class="acc-chevron">▼</span>
+      </button>
+      <div class="acc-body">
+        <strong>Tipo:</strong> Canal abierto controlado con compuertas<br>
+        <strong>Creciente de diseño:</strong> 23.300 m³/s (CMP amortiguada)<br>
+        <strong>Compuertas radiales:</strong> 5 × 16,0 m × 21,5 m
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-header" onclick="toggleAcc(this)">
+        🔀 Desvío del Río Cauca <span class="acc-chevron">▼</span>
+      </button>
+      <div class="acc-body">
+        <strong>Caudal de diseño:</strong> 4.600 m³/s (período de retorno 50 años)<br>
+        <strong>Longitud de los túneles:</strong> 830 m y 1.010 m<br><br>
+        Los túneles de desvío fueron la primera gran obra civil, permitiendo desviar el río mientras se construye la presa.
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-header" onclick="toggleAcc(this)">
+        ⚡ Obras Subterráneas de Generación <span class="acc-chevron">▼</span>
+      </button>
+      <div class="acc-body">
+        Las obras subterráneas incluyen:<br><br>
+        • <strong>Casa de máquinas</strong> principal excavada en la roca<br>
+        • <strong>Caverna de transformadores</strong><br>
+        • <strong>Galería de barras</strong><br>
+        • <strong>Túneles de conducción</strong> superior e inferior<br>
+        • <strong>Almenara:</strong> 2 cavernas (192,20 m de largo c/u)<br>
+        • <strong>Túneles de descarga</strong> (4 túneles) hacia el río aguas abajo<br>
+        • <strong>Pozo de presión</strong> y pozo de compuerta
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-header" onclick="toggleAcc(this)">
+        🔌 Conexión al Sistema de Transmisión Nacional <span class="acc-chevron">▼</span>
+      </button>
+      <div class="acc-body">
+        Líneas de 500 kV requeridas:<br><br>
+        <strong>1ª Etapa:</strong><br>
+        → Cerromatoso: 110 km<br>
+        → San Carlos: 168 km<br>
+        → Primavera: 218 km<br><br>
+        <strong>2ª Etapa:</strong><br>
+        → 2ª Línea Cerromatoso: 110 km<br>
+        → 2ª Línea Primavera: 218 km
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SECCIÓN EQUIPOS ═══════════════ -->
+<section id="equipos">
+  <div class="section-label">Electromecánica</div>
+  <h2 class="section-title">Principales Equipos</h2>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">⚙️</div>
+      <h3>Turbinas</h3>
+      <p>
+        <strong>Cantidad:</strong> 8 unidades<br>
+        <strong>Potencia nominal:</strong> 307 MW c/u<br>
+        <strong>Salto neto de diseño:</strong> 197,3 m<br>
+        <strong>Caudal de diseño:</strong> 169 m³/s<br>
+        <strong>Velocidad de rotación:</strong> 180 rpm
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔋</div>
+      <h3>Generadores</h3>
+      <p>
+        <strong>Cantidad:</strong> 8 unidades<br>
+        <strong>Capacidad nominal:</strong> 336 MVA c/u<br>
+        <strong>Voltaje de generación:</strong> 18 kV<br>
+        <strong>Factor de potencia:</strong> 0,9
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏗️</div>
+      <h3>Puentes Grúa</h3>
+      <p>
+        <strong>Cantidad:</strong> 2 unidades<br>
+        <strong>Capacidad:</strong> 3.000 kN c/u<br>
+        <strong>Luz:</strong> 20 m
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📡</div>
+      <h3>Transformadores</h3>
+      <p>
+        Caverna de transformadores adyacente a la casa de máquinas con conexión directa vía galería de barras hacia la subestación de salida de energía al Sistema de Transmisión Nacional.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SECCIÓN SOCIOAMBIENTAL ═══════════════ -->
+<section id="socioambiental">
+  <div class="section-label">Entorno</div>
+  <h2 class="section-title">Aspectos Socio-Ambientales</h2>
+
+  <div class="section-label" style="margin-top:0;">Ventajas del Proyecto</div>
+  <div class="card-grid" style="margin-bottom:3rem;">
+    <div class="card">
+      <div class="card-icon">👥</div>
+      <h3>Comunidad</h3>
+      <p>Actitud favorable de la comunidad hacia el proyecto. Poca población para reasentar y área de inundación reducida.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">💼</div>
+      <h3>Empleo</h3>
+      <p>Generación de aproximadamente <strong>5.000 empleos</strong> entre directos e indirectos durante la construcción.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏘️</div>
+      <h3>Economía Regional</h3>
+      <p>Dinamización económica de los municipios cercanos vinculados con oferta de bienes y servicios.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏦</div>
+      <h3>Aportes Fiscales</h3>
+      <p>Pago de compensación anual por impuesto predial e impuesto de industria y comercio a los municipios afectados.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <h3>Energía Barata</h3>
+      <p>Bajo costo en la generación de energía: menos de <strong>US$1.000/KW instalado</strong>, beneficiando la tarifa nacional.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌿</div>
+      <h3>Bajo Impacto</h3>
+      <p>Obras de infraestructura muy concentradas y baja utilización agropecuaria de la tierra en la zona del proyecto.</p>
+    </div>
+  </div>
+
+  <div class="section-label">Aporte Económico a la Región – 6% ventas brutas de energía</div>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🌊</div>
+      <h3>Cuenca del Río Cauca</h3>
+      <p><strong style="color:var(--cyan);font-size:1.5rem;">3,0%</strong> para las 8 Corporaciones Autónomas Regionales con jurisdicción sobre la cuenca.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🗺️</div>
+      <h3>Municipios del País</h3>
+      <p><strong style="color:var(--cyan);font-size:1.5rem;">1,5%</strong> para los <strong>156 municipios</strong> del país con terrenos en la cuenca.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏔️</div>
+      <h3>Municipios Inundados</h3>
+      <p><strong style="color:var(--verde-vivo);font-size:1.5rem;">1,5%</strong> para los <strong>7 municipios</strong> con terrenos inundados por el embalse.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SECCIÓN MUNICIPIOS ═══════════════ -->
+<section id="municipios">
+  <div class="section-label">Territorios Afectados</div>
+  <h2 class="section-title">Municipios del Área de Influencia</h2>
+
+  <p style="color:var(--gris);margin-bottom:2rem;">Total área afectada por el embalse: <strong style="color:var(--verde-vivo)">3.622 hectáreas</strong> distribuidas en 7 municipios.</p>
+
+  <div class="muni-grid" style="margin-bottom:3rem;">
+    <div class="muni-card">
+      <div class="muni-name">Sabanalarga</div>
+      <div class="muni-ha"><strong>1.068</strong> ha</div>
+      <div class="muni-veredas">La Aurora, Remartín, Nohavá, Membrillal, San Cristóbal, Pená, El Junco, Orobajo</div>
+    </div>
+    <div class="muni-card">
+      <div class="muni-name">Ituango</div>
+      <div class="muni-ha"><strong>742</strong> ha</div>
+      <div class="muni-veredas">Las Agüitas, Los Galgos, El Moral, Cortaderal</div>
+    </div>
+    <div class="muni-card">
+      <div class="muni-name">Peque</div>
+      <div class="muni-ha"><strong>692</strong> ha</div>
+      <div class="muni-veredas">La Bastilla, Nueva Llanada, Renegado Valle, Barbacoas</div>
+    </div>
+    <div class="muni-card">
+      <div class="muni-name">Toledo</div>
+      <div class="muni-ha"><strong>406</strong> ha</div>
+      <div class="muni-veredas">Brugo, Cascarela, Miraflores, El Valle, La Cascarela</div>
+    </div>
+    <div class="muni-card">
+      <div class="muni-name">Buriticá</div>
+      <div class="muni-ha"><strong>364</strong> ha</div>
+      <div class="muni-veredas">La Angelina, Mogotes, La Fragua, Carauquia, Buenavista</div>
+    </div>
+    <div class="muni-card">
+      <div class="muni-name">Briceño</div>
+      <div class="muni-ha"><strong>243</strong> ha</div>
+      <div class="muni-veredas">La Calera, Orejón, Alto del Chirí</div>
+    </div>
+    <div class="muni-card">
+      <div class="muni-name">Liborina</div>
+      <div class="muni-ha"><strong>107</strong> ha</div>
+      <div class="muni-veredas">La Honda, Rodas, La Sucia</div>
+    </div>
+  </div>
+
+  <div class="section-label">Otras Áreas de Influencia Directa Local</div>
+  <div class="muni-grid">
+    <div class="muni-card">
+      <div class="muni-name">San Andrés de Cuerquia</div>
+      <div class="muni-veredas">El Cántaro, El Barro, Loma Grande, Cañaduzales, Alto Seco</div>
+    </div>
+    <div class="muni-card">
+      <div class="muni-name">Yarumal</div>
+      <div class="muni-veredas">Yarumo Alto, Espíritu Santo, Ochalí, La Esmeralda, La Zorra, La Loma</div>
+    </div>
+    <div class="muni-card">
+      <div class="muni-name">Olaya</div>
+      <div class="muni-veredas">El Pencal</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SECCIÓN IMPACTOS ═══════════════ -->
+<section id="impactos">
+  <div class="section-label">Gestión Ambiental</div>
+  <h2 class="section-title">Impactos Ambientales</h2>
+
+  <p style="color:var(--gris);margin-bottom:2rem;line-height:1.7;">
+    El proyecto genera <strong style="color:#fff">27 impactos ambientales</strong> identificados, clasificados en tres medios: físico, biótico y social, tanto en el área de influencia directa como indirecta.
+  </p>
+
+  <div class="section-label">Algunos Impactos Identificados</div>
+  <div class="impact-grid" style="margin-bottom:3rem;">
+    <div class="impact-item"><div class="impact-dot"></div>Desplazamiento involuntario / afectación condiciones de vida</div>
+    <div class="impact-item"><div class="impact-dot" style="background:var(--rojo-acento)"></div>Muerte / desplazamiento de especies faunísticas</div>
+    <div class="impact-item"><div class="impact-dot"></div>Afluencia de población foránea</div>
+    <div class="impact-item"><div class="impact-dot"></div>Contaminación de aguas superficiales y subterráneas</div>
+    <div class="impact-item"><div class="impact-dot" style="background:var(--verde-vivo)"></div>Generación de empleo</div>
+    <div class="impact-item"><div class="impact-dot" style="background:var(--verde-vivo)"></div>Surgimiento de actores / fortalecimiento organizaciones comunitarias</div>
+    <div class="impact-item"><div class="impact-dot"></div>Modificación del paisaje</div>
+    <div class="impact-item"><div class="impact-dot"></div>Proliferación de vectores de enfermedades</div>
+    <div class="impact-item"><div class="impact-dot" style="background:var(--verde-vivo)"></div>Modificación de finanzas municipales</div>
+    <div class="impact-item"><div class="impact-dot"></div>Aumento presión sobre recursos naturales</div>
+    <div class="impact-item"><div class="impact-dot"></div>Generación de conflictos</div>
+    <div class="impact-item"><div class="impact-dot" style="background:var(--verde-vivo)"></div>Alteración de la economía regional</div>
+  </div>
+
+  <div class="section-label">Plan de Manejo Ambiental – 26 Proyectos</div>
+  <div class="prog-grid">
+    <div class="prog-card">
+      <div class="prog-title">Programa 1 · Zonas de Obras</div>
+      <ul class="prog-list">
+        <li>Manejo fuentes fijas</li>
+        <li>Manejo botaderos</li>
+        <li>Manejo residuos líquidos</li>
+        <li>Disposición residuos sólidos</li>
+        <li>Desmantelamiento y abandono</li>
+        <li>Mit. IA tráfico vehicular</li>
+        <li>Manejo canteras</li>
+        <li>Estabilidad geotécnica</li>
+      </ul>
+    </div>
+    <div class="prog-card">
+      <div class="prog-title">Programa 2 · Embalse</div>
+      <ul class="prog-list">
+        <li>Llenado embalse</li>
+        <li>Operación embalse</li>
+        <li>Remoción macrófitas</li>
+        <li>Control residuos flotantes</li>
+      </ul>
+    </div>
+    <div class="prog-card">
+      <div class="prog-title">Programa 3 · Hábitats</div>
+      <ul class="prog-list">
+        <li>Rescate fauna terrestre</li>
+        <li>Manejo hábitats terrestres</li>
+        <li>Rescate peces en llenado</li>
+        <li>Repoblamiento especies migratorias</li>
+      </ul>
+    </div>
+    <div class="prog-card">
+      <div class="prog-title">Programa 4 · Vegetación</div>
+      <ul class="prog-list">
+        <li>Remoción biomasa forestal</li>
+        <li>Viveros transitorios</li>
+        <li>Recuperación germoplasma</li>
+        <li>Reforestación</li>
+        <li>Manejo suelos y revegetalización</li>
+      </ul>
+    </div>
+    <div class="prog-card">
+      <div class="prog-title">Programa 5 · Social</div>
+      <ul class="prog-list">
+        <li>Apoyo manejo medio social</li>
+        <li>Indemnización y restablecimiento</li>
+        <li>Generación de empleo</li>
+        <li>Fortalecimiento institucional</li>
+        <li>Arqueología preventiva</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SECCIÓN FINANCIERO ═══════════════ -->
+<section id="financiero">
+  <div class="section-label">Inversión</div>
+  <h2 class="section-title">Aspectos Financieros</h2>
+
+  <div class="fin-total">USD 2.290 M</div>
+  <div class="fin-sub">Precios constantes de diciembre 2007</div>
+
+  <div class="cost-bar-grid" style="margin-bottom:3rem;">
+    <div class="cost-row">
+      <span class="cost-label">Presa y Obras Anexas</span>
+      <div class="cost-track"><div class="cost-fill" style="width:35%">$810 M</div></div>
+      <span class="cost-pct">35%</span>
+    </div>
+    <div class="cost-row">
+      <span class="cost-label">Equipos Eléctricos</span>
+      <div class="cost-track"><div class="cost-fill" style="width:21%">$480 M</div></div>
+      <span class="cost-pct">21%</span>
+    </div>
+    <div class="cost-row">
+      <span class="cost-label">Obras de Generación</span>
+      <div class="cost-track"><div class="cost-fill" style="width:23%">$520 M</div></div>
+      <span class="cost-pct">23%</span>
+    </div>
+    <div class="cost-row">
+      <span class="cost-label">Equipos Mecánicos</span>
+      <div class="cost-track"><div class="cost-fill" style="width:12%">$280 M</div></div>
+      <span class="cost-pct">12%</span>
+    </div>
+    <div class="cost-row">
+      <span class="cost-label">Generales e Infraestructura</span>
+      <div class="cost-track"><div class="cost-fill" style="width:9%">$200 M</div></div>
+      <span class="cost-pct">9%</span>
+    </div>
+  </div>
+
+  <div class="section-label">Desglose detallado (MM USD)</div>
+  <div style="overflow-x:auto;">
+    <table class="data-table">
+      <thead><tr><th>Concepto</th><th>Millones USD</th></tr></thead>
+      <tbody>
+        <tr><td>Obras Civiles</td><td>$ 1.227,0</td></tr>
+        <tr><td>Total Equipos</td><td>$ 715,0</td></tr>
+        <tr><td>Ingeniería</td><td>$ 170,3</td></tr>
+        <tr><td>Infraestructura</td><td>$ 111,0</td></tr>
+        <tr><td>IVA</td><td>$ 78,9</td></tr>
+        <tr><td>Imprevistos</td><td>$ 57,5</td></tr>
+        <tr><td>Plan de Manejo Ambiental</td><td>$ 63,4</td></tr>
+        <tr><td>Terrenos</td><td>$ 10,8</td></tr>
+        <tr class="highlight-row"><td>TOTAL</td><td>$ 2.297,5</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="margin-top:2.5rem;">
+    <div class="section-label">Mercado de Energía – Proyección 2018</div>
+    <p style="color:var(--gris);margin-bottom:1.5rem;">
+      La demanda nacional proyectada para 2018 es de <strong style="color:#fff">75.917 GWh/año</strong>. Hidroituango aportaría <strong style="color:var(--verde-vivo)">14.400 GWh/año</strong>, equivalente al <strong style="color:var(--verde-vivo)">19%</strong> de la demanda nacional.
+    </p>
+    <div class="stat-strip">
+      <div class="stat">
+        <div class="stat-value">75.917</div>
+        <div class="stat-unit">GWh/año</div>
+        <div class="stat-label">Demanda Nacional 2018</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" style="color:var(--verde-vivo)">14.400</div>
+        <div class="stat-unit" style="color:var(--verde-vivo)">GWh/año</div>
+        <div class="stat-label">Aporte Hidroituango</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" style="color:var(--verde-vivo)">19%</div>
+        <div class="stat-unit"> </div>
+        <div class="stat-label">Del mercado nacional</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Central Hidroeléctrica Ituango</strong> · Proyecto Hidroeléctrico Pescadero-Ituango<br>
+  Río Cauca, Norte de Antioquia, Colombia · Sociedad: HI S.A. (IDEA + EPM)
+  <div class="author">Por: Alejandro Restrepo Rendón — CC: 1.037.634.307</div>
+</footer>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('section').forEach(s => s.classList.remove('visible'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('visible');
+    event.currentTarget.classList.add('active');
+    window.scrollTo({ top: document.getElementById('mainNav').offsetTop, behavior: 'smooth' });
+  }
+
+  function toggleAcc(btn) {
+    const body = btn.nextElementSibling;
+    const isOpen = btn.classList.contains('open');
+    document.querySelectorAll('.acc-header').forEach(h => {
+      h.classList.remove('open');
+      h.nextElementSibling.classList.remove('open');
+    });
+    if (!isOpen) {
+      btn.classList.add('open');
+      body.classList.add('open');
+    }
+  }
+</script>
+</body>
+</html>
